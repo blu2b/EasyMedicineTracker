@@ -2,7 +2,7 @@
 
 Android-App, um die Einnahme und Anwendung von Medikamenten mit einem Tippen festzuhalten.
 
-- **Startseite** mit allen Medikamenten. „Jetzt“ erfasst eine Einnahme sofort, mit „Rückgängig“.
+- **Startseite** mit allen Medikamenten. Ein Tipp auf den Kreis erfasst eine Einnahme sofort, mit „Rückgängig“. Ist er gefüllt, ist für heute alles erledigt.
 - **Medikationsplan** mit festen Zeiten (frei wählbare Uhrzeiten) oder bei Bedarf, z. B. „Morgens und abends: 2 Sprühstöße pro Nasenloch“.
 - **Erinnerungen**, solange eine geplante Einnahme nicht erfasst ist.
 - **Verlauf** zum Nachsehen, Korrigieren und Löschen.
@@ -27,7 +27,7 @@ Die CSV enthält eine Zeile pro Einnahme (neueste oben), darunter Medikamente un
 
 ## Welche Planzeit zählt?
 
-„Jetzt“ und „Anderer Zeitpunkt“ erledigen die nächstgelegene offene Planzeit, höchstens sechs Stunden entfernt. Liegt keine so nah, gilt die Einnahme als zusätzlich.
+Der Kreis auf der Startseite, „Medikation jetzt“ und „Anderer Zeitpunkt“ erledigen die nächstgelegene offene Planzeit, höchstens sechs Stunden entfernt. Liegt keine so nah, gilt die Einnahme als zusätzlich.
 
 ## Einmalig: Signaturschlüssel anlegen
 

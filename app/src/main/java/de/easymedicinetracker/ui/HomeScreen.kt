@@ -6,22 +6,25 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.onClick
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -71,6 +74,7 @@ private fun MedicineCard(vm: AppViewModel, s: Snapshot, m: Medicine, today: Loca
     val (text, done) = status(s, m, today)
     val plans = s.plansOf(m.id)
     val shape = RoundedCornerShape(20.dp)
+    var confirmExtra by remember { mutableStateOf(false) }
     Row(
         Modifier.fillMaxWidth().clip(shape).background(Med.c.card).border(1.dp, Med.c.line, shape).clickable(onClick = onOpen).padding(12.dp),
         Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
@@ -82,18 +86,21 @@ private fun MedicineCard(vm: AppViewModel, s: Snapshot, m: Medicine, today: Loca
             Spacer(Modifier.height(2.dp))
             StatusPill(text, done)
         }
-        // Ist für heute alles erledigt, tritt die Schnellaktion optisch zurück.
-        val fg = if (done) Med.c.accent else Med.c.onAccent
-        Column(
-            Modifier.size(64.dp, 76.dp).clip(RoundedCornerShape(16.dp)).background(if (done) Med.c.tint else Med.c.accent)
-                .clickable(role = Role.Button) { vm.take(m) }
-                .clearAndSetSemantics { contentDescription = "${m.name} jetzt erfassen"; role = Role.Button; onClick { vm.take(m); true } },
-            Arrangement.spacedBy(2.dp, Alignment.CenterVertically), Alignment.CenterHorizontally,
-        ) {
-            Icon(Icons.Outlined.Check, null, tint = fg)
-            Text("Jetzt", color = fg, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-        }
+        // Offen: Kreis mit Rand. Gefüllt: für heute alles erledigt.
+        val tap = { if (done) confirmExtra = true else { vm.take(m); Unit } }
+        Box(
+            Modifier.size(56.dp).clip(CircleShape).background(if (done) Med.c.accent else Med.c.card).border(2.dp, Med.c.accent, CircleShape)
+                .clickable(role = Role.Button, onClick = tap),
+            Alignment.Center,
+        ) { Icon(Icons.Outlined.Check, if (done) "${m.name} zusätzlich erfassen" else "${m.name} jetzt erfassen", Modifier.size(28.dp), tint = if (done) Med.c.onAccent else Med.c.accent) }
     }
+    // Wer den Haken nur entfernen will, soll nicht versehentlich doppelt erfassen.
+    if (confirmExtra) AlertDialog(
+        { confirmExtra = false }, title = { Text("Zusätzlich erfassen?") },
+        text = { Text("${m.name} ist für heute schon erledigt. Eine Einnahme korrigieren oder löschen kannst du im Verlauf.") },
+        confirmButton = { TextButton({ confirmExtra = false; vm.take(m) }) { Text("Zusätzlich erfassen") } },
+        dismissButton = { TextButton({ confirmExtra = false }) { Text("Abbrechen") } },
+    )
 }
 
 @Composable

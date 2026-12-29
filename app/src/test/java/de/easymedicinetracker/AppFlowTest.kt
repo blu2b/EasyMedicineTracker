@@ -92,6 +92,20 @@ class AppFlowTest {
         ui.onNodeWithText("Backup").performClick(); waitText("Noch kein Backup"); shot("9-backup")
     }
 
+    @Test fun `nach Erledigt fragt der Haken nach`() {
+        val now = LocalTime.now().withSecond(0).withNano(0)
+        runBlocking { c.repository.saveMedicine(Medicine(name = "Vitamin D3"), listOf(Plan(times = listOf(SlotTime(Slot.MORNING, now))))) }
+        waitFor { ui.onAllNodesWithContentDescription("Vitamin D3 jetzt erfassen").fetchSemanticsNodes().isNotEmpty() }
+        ui.onNodeWithContentDescription("Vitamin D3 jetzt erfassen").performClick()
+        waitText("Heute erledigt"); shot("5b-erledigt")
+        ui.onNodeWithContentDescription("Vitamin D3 zusätzlich erfassen").performClick()
+        ui.onNodeWithText("Abbrechen").performClick()
+        assertEquals(1, snapshot().intakes.size)
+        ui.onNodeWithContentDescription("Vitamin D3 zusätzlich erfassen").performClick()
+        ui.onNode(hasText("Zusätzlich erfassen") and hasClickAction()).performClick()
+        waitFor { snapshot().intakes.size == 2 }
+    }
+
     @Test fun `Erinnerung zeigen und direkt erfassen`() = runBlocking {
         shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
         val now = LocalDateTime.now()
