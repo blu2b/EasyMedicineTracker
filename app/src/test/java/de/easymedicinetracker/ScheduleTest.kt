@@ -3,6 +3,7 @@ package de.easymedicinetracker
 import de.easymedicinetracker.data.*
 import de.easymedicinetracker.logic.Schedule
 import de.easymedicinetracker.logic.Texts
+import de.easymedicinetracker.logic.status
 import org.junit.Assert.*
 import org.junit.Test
 import java.time.LocalDate
@@ -58,5 +59,19 @@ class ScheduleTest {
         assertEquals("2 Sprühstöße pro Nasenloch", Texts.dose(plan))
         assertEquals("0,5 Tablette", Texts.dose(0.5, "Tablette", ""))
         assertEquals("Bei Bedarf", Texts.times(plan.copy(times = emptyList())))
+    }
+
+    @Test fun `ohne Plan zeigt der Status den Abstand zur letzten Einnahme`() {
+        val creme = Medicine(1, "Creme")
+        val leer = Snapshot(listOf(creme))
+        fun text(s: Snapshot) = status(s, creme, day)
+        assertEquals("Noch nichts erfasst" to false, text(leer))
+        assertEquals("Zuletzt heute, 14:30" to false, text(leer.take(at(14, 30))))
+        assertEquals("Zuletzt gestern, 23:50" to false, text(leer.take(at(23, 50, day.minusDays(1)))))
+        // Kalendertage, nicht 24-Stunden-Abstände.
+        assertEquals("Zuletzt vor 2 Tagen" to false, text(leer.take(at(23, 50, day.minusDays(2)))))
+        assertEquals("Zuletzt vor 5 Tagen" to false, text(leer.take(at(9, 0, day.minusDays(40))).take(at(9, 0, day.minusDays(5)))))
+        assertEquals("Bei Bedarf", Texts.times(leer.plans))
+        assertNull(Schedule.nextReminder(leer.take(at(14, 30)), at(15)))
     }
 }

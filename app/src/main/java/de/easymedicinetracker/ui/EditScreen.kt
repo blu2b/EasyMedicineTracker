@@ -87,6 +87,7 @@ fun EditScreen(vm: AppViewModel, d: MedicineDraft, onClose: () -> Unit, onDelete
                     Text(if (d.plans.isEmpty()) "Plan hinzufügen" else "Weiteren Plan hinzufügen", color = Med.c.accent, fontWeight = FontWeight.SemiBold)
                 }
             }
+            if (d.plans.isEmpty()) Text("Ohne Plan erfasst du einfach, wann du es nimmst.", Modifier.padding(horizontal = 4.dp), fontSize = 14.sp, color = Med.c.muted)
             if (m.id != 0L) BigButton("Medikament löschen", primary = false, color = Med.c.danger) { confirmDelete = true }
         }
         BigButton("Medikament speichern", enabled = m.name.isNotBlank()) { vm.saveDraft(onClose) }

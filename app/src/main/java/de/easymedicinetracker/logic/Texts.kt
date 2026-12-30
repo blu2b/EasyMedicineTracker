@@ -6,6 +6,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
 import java.util.Locale
 
 /** Einheit in Einzahl und Mehrzahl. Gespeichert wird immer die Einzahl. */
@@ -33,6 +34,15 @@ object Texts {
         else -> dayYearF.format(d)
     }
 
+    /** „heute, 14:30“, „gestern, 14:30“, „vor 5 Tagen“ */
+    fun ago(t: LocalDateTime, today: LocalDate): String = when (val days = ChronoUnit.DAYS.between(t.toLocalDate(), today)) {
+        0L -> "heute, ${time(t)}"
+        1L -> "gestern, ${time(t)}"
+        in 2L..Long.MAX_VALUE -> "vor $days Tagen"
+        // Liegt nur bei verstellter Uhr in der Zukunft.
+        else -> "${shortDay(t.toLocalDate())}, ${time(t)}"
+    }
+
     fun amount(a: Double): String = BigDecimal.valueOf(a).stripTrailingZeros().toPlainString().replace('.', ',')
 
     fun unit(unit: String, amount: Double): String =
@@ -42,6 +52,9 @@ object Texts {
         listOfNotNull(amount?.let { "${amount(it)} ${unit(unit, it)}".trim() }, hint.trim().ifEmpty { null }).joinToString(" ")
 
     fun dose(p: Plan) = dose(p.amount, p.unit, p.hint)
+
+    /** Ohne Plan gilt dasselbe wie „Bei Bedarf“: keine Zeiten, keine Erinnerung. */
+    fun times(plans: List<Plan>): String = plans.joinToString(" · ") { times(it) }.ifEmpty { "Bei Bedarf" }
 
     /** „Morgens und abends“, „Morgens, mittags und abends“ */
     fun times(p: Plan): String {

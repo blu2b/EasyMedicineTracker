@@ -92,6 +92,24 @@ class AppFlowTest {
         ui.onNodeWithText("Backup").performClick(); waitText("Noch kein Backup"); shot("9-backup")
     }
 
+    @Test fun `Medikament ohne Plan anlegen und erfassen`() {
+        waitText("Noch kein Medikament")
+        ui.onNodeWithText("Neues Medikament").performClick()
+        ui.onNodeWithText("Name in der App").performTextInput("Creme")
+        ui.onNodeWithText("Ohne Plan erfasst du einfach", substring = true).performScrollTo(); shot("10-ohne-plan")
+        ui.onNodeWithText("Medikament speichern").performClick()
+        waitText("Noch nichts erfasst"); ui.onNodeWithText("Bei Bedarf").assertExists()
+        ui.onNodeWithContentDescription("Creme jetzt erfassen").performClick()
+        waitText("Zuletzt heute")
+        snapshot().intakes.single().let { assertNull(it.amount); assertNull(it.slot) }
+        val id = snapshot().medicines.single().id
+        runBlocking { c.repository.saveIntake(snapshot().intakes.single().copy(takenAt = LocalDateTime.now().minusDays(5).withSecond(0).withNano(0))) }
+        waitText("Zuletzt vor 5 Tagen"); shot("11-start-ohne-plan")
+        // Kein Tagesziel: Der Kreis bleibt offen und erfasst ohne Rückfrage.
+        ui.onNodeWithContentDescription("Creme jetzt erfassen").performClick()
+        waitFor { snapshot().intakesOf(id).size == 2 }
+    }
+
     @Test fun `nach Erledigt fragt der Haken nach`() {
         val now = LocalTime.now().withSecond(0).withNano(0)
         runBlocking { c.repository.saveMedicine(Medicine(name = "Vitamin D3"), listOf(Plan(times = listOf(SlotTime(Slot.MORNING, now))))) }
