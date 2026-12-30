@@ -1,4 +1,4 @@
-# EasyMedicineTracker
+# EasyMed
 
 Android-App, um die Einnahme und Anwendung von Medikamenten mit einem Tippen festzuhalten.
 

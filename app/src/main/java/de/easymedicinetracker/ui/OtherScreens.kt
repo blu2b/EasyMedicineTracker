@@ -81,7 +81,7 @@ fun BackupScreen(vm: AppViewModel) {
     val open = rememberRestoreLauncher(vm)
     val uri = st.backupUri
     val last = st.lastBackup?.let { "${Texts.relativeDay(it.toLocalDate(), today)}, ${Texts.time(it)}" }
-    fun choose() = create.launch("EasyMedicineTracker-Backup.csv")
+    fun choose() = create.launch("EasyMed-Backup.csv")
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp).padding(top = 12.dp, bottom = 96.dp), Arrangement.spacedBy(12.dp)) {
         Header("Backup")
