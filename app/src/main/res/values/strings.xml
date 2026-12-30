@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">EasyMedicineTracker</string>
+    <string name="app_name">EasyMed</string>
     <string name="widget_label">Medikamente</string>
     <string name="widget_desc">Einnahmen mit einem Tipp erfassen</string>
     <string name="widget_preview_name">Nasenspray</string>
