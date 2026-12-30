@@ -3,6 +3,7 @@
 Android-App, um die Einnahme und Anwendung von Medikamenten mit einem Tippen festzuhalten.
 
 - **Startseite** mit allen Medikamenten. Ein Tipp auf den Kreis erfasst eine Einnahme sofort, mit „Rückgängig“. Ist er gefüllt, ist für heute alles erledigt.
+- **Widget** mit demselben Kreis für jedes Medikament. Eine Minute lang lässt sich die Einnahme dort zurücknehmen.
 - **Medikationsplan** mit festen Zeiten (frei wählbare Uhrzeiten) oder bei Bedarf, z. B. „Morgens und abends: 2 Sprühstöße pro Nasenloch“.
 - **Erinnerungen**, solange eine geplante Einnahme nicht erfasst ist.
 - **Verlauf** zum Nachsehen, Korrigieren und Löschen.
@@ -79,3 +80,4 @@ Benötigt JDK 21 und Android SDK Platform 37.2.
 | `backup` | CSV-Format, Schreiben und Lesen der Backup-Datei |
 | `reminder` | Wecker und Mitteilungen |
 | `ui` | Jetpack Compose (Material 3) |
+| `widget` | Startbildschirm-Widget (Glance) |

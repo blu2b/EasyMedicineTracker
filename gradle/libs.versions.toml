@@ -8,6 +8,7 @@ lifecycle = "2.11.1"
 navigation = "2.10.2"
 room = "2.8.5"
 work = "2.12.0"
+glance = "1.2.0"
 coreKtx = "1.19.1"
 coroutines = "1.11.0"
 junit = "4.13.2"
@@ -30,6 +31,7 @@ compose-icons-extended = { module = "androidx.compose.material:material-icons-ex
 room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "glance" }
 work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }

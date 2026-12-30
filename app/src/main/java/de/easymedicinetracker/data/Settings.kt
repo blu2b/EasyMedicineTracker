@@ -15,6 +15,8 @@ data class SettingsData(
     /** Fehler des letzten Versuchs, null wenn er geklappt hat. */
     val backupError: String? = null,
     val lastReminderCheck: LocalDateTime? = null,
+    /** Zuletzt im Widget erfasste Einnahme, solange dort „Rückgängig“ angeboten wird. */
+    val widgetUndo: Long? = null,
 )
 
 class Settings(context: Context) {
@@ -24,6 +26,7 @@ class Settings(context: Context) {
             prefs.getString("backupUri", null)?.toUri(), prefs.getBoolean("autoBackup", true),
             prefs.getString("lastBackup", null)?.let(LocalDateTime::parse), prefs.getString("backupError", null),
             prefs.getString("lastReminderCheck", null)?.let(LocalDateTime::parse),
+            prefs.getLong("widgetUndo", 0).takeIf { it > 0 },
         ),
     )
     val data: StateFlow<SettingsData> = state
@@ -37,6 +40,7 @@ class Settings(context: Context) {
             putString("lastBackup", s.lastBackup?.toString())
             putString("backupError", s.backupError)
             putString("lastReminderCheck", s.lastReminderCheck?.toString())
+            putLong("widgetUndo", s.widgetUndo ?: 0)
         }
         state.value = s
     }

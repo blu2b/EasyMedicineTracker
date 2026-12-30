@@ -17,13 +17,13 @@ data class MedColors(
     val accent: Color, val onAccent: Color, val tint: Color, val okBg: Color, val okFg: Color, val warnBg: Color, val warnFg: Color, val danger: Color,
 )
 
-private val Light = MedColors(
+internal val Light = MedColors(
     bg = Color(0xFFF7F7F5), card = Color.White, fg = Color(0xFF18181B), muted = Color(0xFF52525B), line = Color(0xFFE4E4E7), soft = Color(0xFFEFEFED),
     accent = Color(0xFF0F5C63), onAccent = Color.White, tint = Color(0xFFDDECEC), okBg = Color(0xFFD1FAE5), okFg = Color(0xFF065F46),
     warnBg = Color(0xFFFEF3C7), warnFg = Color(0xFF78350F), danger = Color(0xFFB91C1C),
 )
 
-private val Dark = MedColors(
+internal val Dark = MedColors(
     bg = Color(0xFF111214), card = Color(0xFF1C1D21), fg = Color(0xFFF4F4F5), muted = Color(0xFFA1A1AA), line = Color(0xFF2C2D32), soft = Color(0xFF27282C),
     accent = Color(0xFF8FD0D4), onAccent = Color(0xFF06282B), tint = Color(0xFF173A3D), okBg = Color(0xFF0F2E22), okFg = Color(0xFF6EE7A8),
     warnBg = Color(0xFF3A2A0C), warnFg = Color(0xFFFCD34D), danger = Color(0xFFFCA5A5),
