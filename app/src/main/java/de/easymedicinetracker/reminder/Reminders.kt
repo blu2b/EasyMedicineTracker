@@ -22,6 +22,7 @@ import de.easymedicinetracker.data.Snapshot
 import de.easymedicinetracker.logic.Due
 import de.easymedicinetracker.logic.Schedule
 import de.easymedicinetracker.logic.Texts
+import de.easymedicinetracker.widget.MedWidget
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -92,7 +93,7 @@ class Reminders(private val context: Context, private val dao: MedDao, private v
         fun builder() = NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_stat_pill)
         val open = PendingIntent.getActivity(
             context, 0,
-            Intent(context, MainActivity::class.java).setData("medicine:${med.id}".toUri()).putExtra(MainActivity.EXTRA_MEDICINE, med.id),
+            MainActivity.openMedicine(context, med.id),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         notifications.notify(
@@ -166,7 +167,10 @@ class RescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val result = goAsync()
         context.container.scope.launch {
-            try { context.container.reminders.refresh() } finally { result.finish() }
+            try {
+                context.container.reminders.refresh()
+                MedWidget.refresh(context)
+            } finally { result.finish() }
         }
     }
 }

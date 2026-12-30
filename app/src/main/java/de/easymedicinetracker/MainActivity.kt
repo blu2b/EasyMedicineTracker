@@ -1,5 +1,6 @@
 package de.easymedicinetracker
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -9,6 +10,7 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -49,5 +51,13 @@ class MainActivity : ComponentActivity() {
         openMedicine = intent.getLongExtra(EXTRA_MEDICINE, -1).takeIf { it > 0 }
     }
 
-    companion object { const val EXTRA_MEDICINE = "medicine" }
+    companion object {
+        private const val EXTRA_MEDICINE = "medicine"
+
+        fun open(context: Context): Intent = Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
+        fun openMedicine(context: Context, id: Long): Intent = open(context)
+            // Eigene Adresse je Medikament, sonst teilen sich die PendingIntents ein Ziel.
+            .setData("medicine:$id".toUri()).putExtra(EXTRA_MEDICINE, id)
+    }
 }
