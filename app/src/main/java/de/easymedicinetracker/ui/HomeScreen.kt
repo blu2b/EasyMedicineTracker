@@ -60,7 +60,6 @@ fun HomeScreen(vm: AppViewModel, s: Snapshot, onOpen: (Long) -> Unit, onNew: () 
 @Composable
 private fun MedicineCard(vm: AppViewModel, s: Snapshot, m: Medicine, today: LocalDate, onOpen: () -> Unit) {
     val (text, done) = status(s, m, today)
-    val plans = s.plansOf(m.id)
     val shape = RoundedCornerShape(20.dp)
     var confirmExtra by remember { mutableStateOf(false) }
     Row(
@@ -70,7 +69,7 @@ private fun MedicineCard(vm: AppViewModel, s: Snapshot, m: Medicine, today: Loca
         MedPhoto(vm.photos, m.photo, 76.dp, 14.dp)
         Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
             Text(m.name, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(plans.joinToString(" · ") { Texts.times(it) }.ifEmpty { "Kein Plan" }, fontSize = 13.sp, color = Med.c.muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(Texts.times(s.plansOf(m.id)), fontSize = 13.sp, color = Med.c.muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(2.dp))
             StatusPill(text, done)
         }

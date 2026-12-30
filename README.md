@@ -4,7 +4,7 @@ Android-App, um die Einnahme und Anwendung von Medikamenten mit einem Tippen fes
 
 - **Startseite** mit allen Medikamenten. Ein Tipp auf den Kreis erfasst eine Einnahme sofort, mit „Rückgängig“. Ist er gefüllt, ist für heute alles erledigt.
 - **Widget** mit demselben Kreis für jedes Medikament. Eine Minute lang lässt sich die Einnahme dort zurücknehmen.
-- **Medikationsplan** mit festen Zeiten (frei wählbare Uhrzeiten) oder bei Bedarf, z. B. „Morgens und abends: 2 Sprühstöße pro Nasenloch“.
+- **Medikationsplan** mit festen Zeiten (frei wählbare Uhrzeiten) oder bei Bedarf, z. B. „Morgens und abends: 2 Sprühstöße pro Nasenloch“. Er ist optional: Ohne Plan zeigt die App nur, wann du das Medikament zuletzt genommen hast.
 - **Erinnerungen**, solange eine geplante Einnahme nicht erfasst ist.
 - **Verlauf** zum Nachsehen, Korrigieren und Löschen.
 - **CSV-Backup** in Google Drive, lesbar in Google Tabellen und Excel.
