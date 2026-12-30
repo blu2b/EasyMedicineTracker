@@ -33,22 +33,31 @@ Der Kreis auf der Startseite, „Medikation jetzt“ und „Anderer Zeitpunkt“
 
 Das APK muss immer mit demselben Schlüssel signiert sein, sonst lassen sich Updates nicht installieren. **Keystore und Passwörter sicher aufbewahren – ohne sie sind keine Updates mehr möglich.**
 
+Linux/macOS:
+
 ```bash
 keytool -genkeypair -v -keystore emt-release.jks -alias emt \
   -keyalg RSA -keysize 4096 -validity 36500
 base64 -w0 emt-release.jks > keystore.b64   # macOS: base64 -i emt-release.jks -o keystore.b64
 ```
 
+Windows (Eingabeaufforderung), der zweite Befehl legt den Inhalt für `EMT_KEYSTORE_BASE64` direkt in die Zwischenablage:
+
+```bat
+keytool -genkeypair -v -keystore emt-release.jks -alias emt -keyalg RSA -keysize 4096 -validity 36500
+powershell -NoProfile -Command "[Convert]::ToBase64String([IO.File]::ReadAllBytes('emt-release.jks')) | Set-Clipboard"
+```
+
 Im Repository unter **Settings › Secrets and variables › Actions › New repository secret** anlegen:
 
 | Secret | Inhalt |
 |---|---|
-| `EMT_KEYSTORE_BASE64` | Inhalt von `keystore.b64` |
+| `EMT_KEYSTORE_BASE64` | Inhalt von `keystore.b64` bzw. der Zwischenablage |
 | `EMT_KEYSTORE_PASSWORD` | Keystore-Passwort |
 | `EMT_KEY_ALIAS` | `emt` |
 | `EMT_KEY_PASSWORD` | Schlüssel-Passwort (bei PKCS12 identisch mit dem Keystore-Passwort) |
 
-Danach `keystore.b64` löschen.
+Danach `keystore.b64` löschen, falls angelegt.
 
 ## Neue Version veröffentlichen
 
