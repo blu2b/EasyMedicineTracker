@@ -102,7 +102,7 @@ class MedWidget : GlanceAppWidget() {
 @Composable
 private fun Content(s: Snapshot, undo: Intake?) {
     val context = LocalContext.current
-    Box(GlanceModifier.fillMaxSize().background(color { it.bg }).cornerRadius(24.dp).padding(horizontal = 8.dp, vertical = 6.dp), Alignment.Center) {
+    Box(GlanceModifier.fillMaxSize().shape(R.drawable.widget_panel, color { it.bg }).cornerRadius(24.dp).padding(horizontal = 8.dp, vertical = 6.dp), Alignment.Center) {
         if (s.medicines.isEmpty()) Text(
             "Lege in der App dein erstes Medikament an",
             GlanceModifier.fillMaxWidth().padding(8.dp).clickable(actionStartActivity(MainActivity.open(context))),
@@ -147,20 +147,22 @@ private fun MedicineRow(s: Snapshot, m: Medicine, undo: Intake?) {
 private fun Circle(icon: Int, label: String, filled: Boolean, border: Boolean, action: Action) {
     val inner = if (filled) color { it.accent } else if (border) color { it.card } else color { it.tint }
     Box(
-        GlanceModifier.size(48.dp).cornerRadius(24.dp).background(if (border) color { it.accent } else inner).clickable(action).semantics { contentDescription = label },
+        GlanceModifier.size(48.dp).shape(R.drawable.widget_circle, inner).cornerRadius(24.dp).clickable(action).semantics { contentDescription = label },
         Alignment.Center,
     ) {
-        Box(GlanceModifier.size(44.dp).cornerRadius(22.dp).background(inner), Alignment.Center) {
-            Image(ImageProvider(icon), null, GlanceModifier.size(24.dp), colorFilter = ColorFilter.tint(if (filled) color { it.onAccent } else color { it.accent }))
-        }
+        if (border) Image(ImageProvider(R.drawable.widget_ring), null, GlanceModifier.fillMaxSize(), colorFilter = ColorFilter.tint(color { it.accent }))
+        Image(ImageProvider(icon), null, GlanceModifier.size(24.dp), colorFilter = ColorFilter.tint(if (filled) color { it.onAccent } else color { it.accent }))
     }
 }
+
+/** Runde Formen als eigene Zeichnung statt nur durch Beschneiden mit cornerRadius (das bleibt für Tipp-Effekt und Fotos). */
+private fun GlanceModifier.shape(drawable: Int, color: ColorProvider) = background(ImageProvider(drawable), ContentScale.FillBounds, ColorFilter.tint(color))
 
 @Composable
 private fun Photo(name: String?, size: Dp) {
     val photos = LocalContext.current.container.photos
     val image by produceState<Bitmap?>(null, name) { value = name?.let { photos.load(it, 132) } }
-    Box(GlanceModifier.size(size).cornerRadius(12.dp).background(color { it.tint }), Alignment.Center) {
+    Box(GlanceModifier.size(size).shape(R.drawable.widget_tile, color { it.tint }).cornerRadius(12.dp), Alignment.Center) {
         val b = image
         if (b != null) Image(ImageProvider(b), null, GlanceModifier.fillMaxSize().cornerRadius(12.dp), ContentScale.Crop)
         else Image(ImageProvider(R.drawable.ic_stat_pill), null, GlanceModifier.size(24.dp), colorFilter = ColorFilter.tint(color { it.accent }))
