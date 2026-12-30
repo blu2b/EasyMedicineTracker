@@ -23,7 +23,9 @@ import de.easymedicinetracker.logic.Due
 import de.easymedicinetracker.logic.Schedule
 import de.easymedicinetracker.logic.Texts
 import de.easymedicinetracker.widget.MedWidget
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.LocalDate
@@ -45,8 +47,10 @@ class Reminders(private val context: Context, private val dao: MedDao, private v
         )
     }
 
-    /** Zeigt fällige Erinnerungen, räumt erledigte weg und stellt den nächsten Wecker. */
-    suspend fun refresh() = mutex.withLock {
+    /** Zeigt fällige Erinnerungen, räumt erledigte weg und stellt den nächsten Wecker. Nie auf dem Haupt-Thread, sonst hält er die Sperre, während er selbst wartet. */
+    suspend fun refresh() = withContext(Dispatchers.Default) { mutex.withLock { refreshLocked() } }
+
+    private suspend fun refreshLocked() {
         val s = dao.snapshot()
         val now = LocalDateTime.now()
         val last = settings.data.value.lastReminderCheck

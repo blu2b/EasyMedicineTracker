@@ -1,3 +1,5 @@
+import java.time.Duration
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -94,3 +96,6 @@ dependencies {
     debugImplementation(libs.compose.ui.test.manifest)
     testImplementation(libs.kotlinx.coroutines.test)
 }
+
+// Ein hängender Test soll schnell scheitern statt den Release-Build zu blockieren.
+tasks.withType<Test>().configureEach { timeout.set(Duration.ofMinutes(5)) }
